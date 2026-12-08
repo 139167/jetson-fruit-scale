@@ -1,0 +1,7 @@
+# GitHub Linguist 语言统计规则
+# notebooks/ 里是训练与验证的探索记录，不是项目主代码；
+# 不排除的话 .ipynb 字节数会压过 .py，仓库徽章会显示成 "Jupyter Notebook"。
+notebooks/*.ipynb linguist-documentation
+
+# Qt Designer 生成的 UI 文件不算源码，不参与语言统计
+ui/*.ui linguist-documentation
