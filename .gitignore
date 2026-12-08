@@ -1,0 +1,31 @@
+# 模型权重
+*.pth
+*.ckpt
+*.h5
+*.onnx
+*.engine
+models/*.pth
+
+# 数据集
+fruit/
+data/
+datasets/
+
+# 运行产物
+result.txt
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Notebook 检查点
+.ipynb_checkpoints/
+
+# IDE / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+# 推理与界面
+torch>=1.10
+torchvision>=0.11
+numpy>=1.20
+opencv-python>=4.5
+Pillow>=8.0
+PyQt5>=5.15
+
+# 串口通信（HX711 → Arduino → Jetson）
+pyserial>=3.5
+
+# 训练（notebooks/train_prog.ipynb 需要）
+matplotlib>=3.5
