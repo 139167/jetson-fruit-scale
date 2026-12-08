@@ -29,7 +29,7 @@ Arduino 端的代码在 `arduino/`，烧进去即可，它会持续往串口打�
 
 ```
 src/
-├── main.py            主程序：摄像头线程 + 串口线程 + 计价界面（300 行）
+├── main.py            主程序：摄像头线程 + 串口线程 + 计价界面（314 行）
 ├── gui_class.py       由 ui/gui_class.ui 用 pyuic5 生成（不要手改）
 ├── main_window.py     另一个界面的生成代码
 └── video_display.py   视频显示组件
@@ -72,7 +72,7 @@ Jetson 上装 PyTorch 要去 NVIDIA 官方源下对应 JetPack 版本的 wheel�
 
 ### 2. 放模型
 
-模型权重不随仓库分发（44 MB，GitHub 单文件超 100 MB 会被拒）。从 [Releases](../../releases) 下载 `best_model.pth` 放到：
+模型权重不随仓库分发（43 MB，GitHub 单文件超 100 MB 会被拒）。从 [Releases](../../releases) 下载 `best_model.pth` 放到：
 
 ```
 models/best_model.pth
@@ -119,7 +119,7 @@ jupyter notebook notebooks/train_prog.ipynb
 
 - **`predict()` 函数是死代码**：里面用的 `image.img_to_array` / `preprocess_input` 是 Keras 的 API，对应的 import 已经注释掉，真调用会 `NameError`。实际推理走的是 `predict_image()`（纯 PyTorch）。
 - **只训最后一层**：ResNet18 主干冻结，10 类小数据集够用，但换成更多品类时精度会掉得很快，届时要解冻后面的 block 做微调。
-- **串口解析很脆**：靠 `line[:-3]` 砍掉 `" g\r\n"` 三个字符，换个 Arduino 输出格式就崩。应该用正则。
+- **串口解析很脆**：靠 `line[:-3]` 砍掉末尾的 `g\r\n` 三个字符，随后还有一个 `while` 循环检查残留的 `' '`/`'g'`/`'\r'`/`'\n'`。换个 Arduino 输出格式就崩，应该用正则。
 - **没有并发保护**：识别线程和称重线程共享 `weight` 列表，靠 GIL 侥幸没出事。
 
 ## 许可证
