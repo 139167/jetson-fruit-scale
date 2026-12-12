@@ -1,4 +1,5 @@
 import cv2
+import os
 import threading
 from PyQt5.QtCore import QFile
 from PyQt5.QtWidgets import QFileDialog, QMessageBox
@@ -36,9 +37,9 @@ class Display:
             self.cap = cv2.VideoCapture(self.fileName)
             self.frameRate = self.cap.get(cv2.CAP_PROP_FPS)
         else:
-            # 下面两种rtsp格式都是支持的
-            # cap = cv2.VideoCapture("rtsp://admin:Supcon1304@172.20.1.126/main/Channels/1")
-            self.cap = cv2.VideoCapture("rtsp://admin:Supcon1304@172.20.1.126:554/h264/ch1/main/av_stream")
+            # RTSP 地址含摄像头账号与内网 IP，经环境变量注入，不写入仓库
+            # 例：export FRUIT_SCALE_RTSP_URL="rtsp://<user>:<password>@<camera-ip>:554/h264/ch1/main/av_stream"
+            self.cap = cv2.VideoCapture(os.environ.get("FRUIT_SCALE_RTSP_URL", ""))
 
         # 创建视频显示线程
         th = threading.Thread(target=self.Display)
